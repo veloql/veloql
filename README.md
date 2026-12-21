@@ -52,7 +52,7 @@ To build from source, see [Develop](#develop).
 Run `veloql`, then press **F1** and choose **Start**. It walks you through
 setting an endpoint, writing a query and sending it.
 
-| | |
+| To | Press |
 | --- | --- |
 | Move between panes | **F6** / **Shift+F6**, or a pane's number: 1 Workspaces, 2 Request, 3 Composer, 4 Query, 5 Inputs, 6 Response |
 | Edit the URL | **u**, or Down from the tab row |
