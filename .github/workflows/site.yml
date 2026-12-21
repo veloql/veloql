@@ -1,0 +1,50 @@
+name: Site
+
+# veloql.github.io is served from the veloql/veloql.github.io repository. Its
+# content lives here: site/ (the page) and install.sh (served as
+# https://veloql.github.io/install.sh). A change to either on main copies them
+# there; nothing is edited in the site repository by hand.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'install.sh', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the installer
+        run: sh -n install.sh
+      - name: Copy site/ and install.sh to veloql.github.io
+        env:
+          DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/site_key
+          chmod 600 ~/.ssh/site_key
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/site_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          git clone --depth 1 git@github.com:veloql/veloql.github.io.git out
+          find out -mindepth 1 -maxdepth 1 ! -name .git ! -name README.md -exec rm -rf {} +
+          cp -R site/. out/
+          cp install.sh out/install.sh
+          touch out/.nojekyll
+          cd out
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The site is up to date."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Publish veloql/veloql@${GITHUB_SHA::7}"
+          git push -q origin HEAD:main
+          rm -f ~/.ssh/site_key

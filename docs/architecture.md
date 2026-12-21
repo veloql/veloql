@@ -31,6 +31,7 @@ process, no Neovim, exiting when the command is done.
 | `schema` | Introspection JSON and HTTP endpoints to a schema model |
 | `internal/ptytest` | Pseudo-terminal harness and screen model for tests |
 | `cmd/veloql-perf`, `scripts/` | The performance driver (`make perf`), the Neovim bundle builder, the license notices and Neovim source archive (`scripts/legal`), editor setup and the release check |
+| `site/`, `install.sh` | The website (veloql.github.io, copied there by the Site workflow) and the installer it serves |
 | `third_party/bubbletea`, `third_party/ultraviolet` | Patched copies (`replace` in `go.mod`); each `VELOQL_PATCH.md` lists the changes |
 
 `internal/tui/boundaries_test.go` enforces the dependency rules: `core` uses no

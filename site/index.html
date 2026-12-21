@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeloQL: a GraphQL client for the terminal</title>
+<meta name="description" content="VeloQL is a GraphQL client for the terminal: a real Neovim editor with schema-aware completion, a Composer for building queries from the schema, workspaces and environments, and a CLI for scripts and coding agents.">
+<meta property="og:title" content="VeloQL: a GraphQL client for the terminal">
+<meta property="og:description" content="Write GraphQL in a real Neovim editor, build queries from the schema, and send them from your terminal or your scripts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://veloql.github.io/">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --bg: #111214;
+  --surface: #15171c;
+  --raised: #1b1d28;
+  --border: #282a39;
+  --text: #e0e2ea;
+  --body: #c5c9d4;
+  --muted: #84899b;
+  --accent: #8bb7fa;
+  --string: #b3f6c0;
+  --type: #a6dbff;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #fbfbfc;
+    --surface: #f2f3f6;
+    --raised: #e9ebf1;
+    --border: #d9dce5;
+    --text: #15171c;
+    --body: #343844;
+    --muted: #646a7c;
+    --accent: #2f5fb8;
+    --string: #1d7a39;
+    --type: #1f6c99;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font: 16px/1.6 var(--sans);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, kbd { font-family: var(--mono); font-size: 0.9em; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 0;
+}
+.mark { font: 600 18px/1 var(--mono); color: var(--text); letter-spacing: -0.01em; }
+.mark span { color: var(--accent); }
+nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+nav a:hover { color: var(--text); text-decoration: none; }
+
+.hero { padding: 56px 0 40px; max-width: 760px; }
+h1 {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: clamp(32px, 5.2vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+.lede { font-size: 19px; margin: 0 0 30px; max-width: 640px; }
+
+.install {
+  display: flex; align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-width: 680px;
+  overflow: hidden;
+}
+.install pre {
+  margin: 0; padding: 14px 16px; flex: 1; min-width: 0;
+  overflow-x: auto; color: var(--text); white-space: pre;
+}
+.install pre::before { content: "$ "; color: var(--muted); }
+.install button {
+  border: 0; border-left: 1px solid var(--border);
+  background: var(--raised); color: var(--text);
+  font: 500 14px var(--sans); padding: 0 18px; cursor: pointer;
+}
+.install button:hover { color: var(--accent); }
+.install button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.facts { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+.shot {
+  margin: 24px 0 72px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111214;
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.shot img { display: block; width: 100%; height: auto; }
+.caption { margin: -60px 0 72px; font-size: 14px; color: var(--muted); }
+
+section { padding: 8px 0 64px; }
+h2 {
+  color: var(--text); font-size: 26px; letter-spacing: -0.015em;
+  margin: 0 0 8px; font-weight: 620;
+}
+.sub { margin: 0 0 28px; max-width: 640px; }
+.grid {
+  display: grid; gap: 28px 40px;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+.grid h3 { color: var(--text); font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+.grid p { margin: 0; }
+
+.split { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+.split > * { min-width: 0; }
+@media (min-width: 900px) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+pre.block {
+  margin: 0; padding: 18px 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  overflow-x: auto; line-height: 1.7; color: var(--text);
+}
+pre.block .c { color: var(--muted); }
+pre.block .s { color: var(--string); }
+kbd {
+  border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px;
+  padding: 0 5px; background: var(--surface); color: var(--text); font-size: 0.85em;
+}
+table.keys { border-collapse: collapse; width: 100%; font-size: 15px; }
+table.keys td { padding: 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.keys td:last-child { text-align: right; padding-left: 16px; white-space: nowrap; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0 48px; font-size: 14px; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between;
+}
+footer a { color: var(--muted); }
+footer a:hover { color: var(--text); }
+
+@media (max-width: 560px) {
+  nav a { margin-left: 14px; }
+  nav a.opt { display: none; }
+  .hero { padding-top: 28px; }
+  .lede { font-size: 17px; }
+  .install { flex-direction: column; }
+  .install button { border-left: 0; border-top: 1px solid var(--border); padding: 10px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="./" aria-label="VeloQL home">velo<span>ql</span></a>
+    <nav>
+      <a class="opt" href="https://github.com/veloql/veloql/blob/main/docs/spec.md">Docs</a>
+      <a class="opt" href="https://github.com/veloql/veloql/releases">Releases</a>
+      <a href="https://github.com/veloql/veloql">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>A GraphQL client for the terminal.</h1>
+      <p class="lede">Write queries in a real Neovim editor that knows your schema, build them by ticking fields, and send them from the same window. Your workspaces work from scripts and coding agents too.</p>
+      <div class="install">
+        <pre id="cmd">curl -fsSL https://veloql.github.io/install.sh | sh</pre>
+        <button type="button" id="copy" aria-label="Copy the install command">Copy</button>
+      </div>
+      <p class="facts">macOS and Linux, Intel and ARM · one binary with Neovim built in · Apache-2.0</p>
+    </div>
+
+    <figure class="shot">
+      <a href="screenshot.svg" title="Open the screenshot full size"><img src="screenshot.svg" width="1188" height="722" alt="VeloQL running a Countries API query: workspaces on the left, the Composer schema tree with the selected fields ticked, the query and its variables in Neovim, and the JSON response."></a>
+    </figure>
+    <p class="caption">The real interface, captured from a session against the public Countries API.</p>
+
+    <section>
+      <h2>Built around the schema</h2>
+      <p class="sub">VeloQL introspects your endpoint once, caches the schema, and uses it everywhere.</p>
+      <div class="grid">
+        <div>
+          <h3>A real editor</h3>
+          <p>Query, Variables and Headers are Neovim buffers, with undo history, autosave and your choice of default keys or Vim mode. Your own Neovim config is never loaded.</p>
+        </div>
+        <div>
+          <h3>Completion and diagnostics</h3>
+          <p>Fields, arguments and types complete as you type, mistakes are marked as you make them, and formatting is built in. No language server to install.</p>
+        </div>
+        <div>
+          <h3>Composer</h3>
+          <p>Browse the schema as a tree and tick fields to add them to the query. Required arguments become typed variables, and the docs for each field sit beside it.</p>
+        </div>
+        <div>
+          <h3>Workspaces and environments</h3>
+          <p>Group requests into workspaces and tabs. <code>{{token}}</code> and <code>{{endpoint}}</code> resolve from the selected environment, and values in Variables keep their JSON type.</p>
+        </div>
+        <div>
+          <h3>Large responses</h3>
+          <p>Responses open in a read-only Neovim buffer, with JSON and HTTP views, search and copy. A 16 MiB response opens and scrolls without stalling the interface.</p>
+        </div>
+        <div>
+          <h3>Works in plain terminals</h3>
+          <p>Keyboard and plain mouse input work in the default macOS Terminal. Hover, pointer shapes and the rest are extras where the terminal supports them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="split">
+        <div>
+          <h2>Scripts and agents</h2>
+          <p class="sub">The same workspaces, environments and schema cache work without the interface. Commands print JSON on request and exit non-zero when a request fails, including on GraphQL errors.</p>
+          <p class="sub">An <a href="https://github.com/veloql/veloql/blob/main/skills/veloql/SKILL.md">agent skill</a> teaches coding agents such as Claude Code, Codex, Cursor and Gemini CLI to list your requests, read the schema, check a query and send it.</p>
+        </div>
+<pre class="block"><span class="c"># see your workspaces and tabs</span>
+veloql list
+
+<span class="c"># one type from the endpoint's schema, as SDL</span>
+veloql schema <span class="s">"Countries/By continent"</span> --type Country
+
+<span class="c"># check against the schema without sending</span>
+veloql check <span class="s">"Countries/By continent"</span>
+
+<span class="c"># send, with this run's variables</span>
+veloql send <span class="s">"Countries/By continent"</span> \
+  --variables <span class="s">'{"continent": "SA"}'</span> --json
+
+<span class="c"># teach your coding agent</span>
+npx skills add veloql/veloql --skill veloql</pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="split">
+        <div>
+          <h2>Getting around</h2>
+          <p class="sub">Run <code>veloql</code> and press <kbd>F1</kbd>. The Start page walks through setting an endpoint, writing a query and sending it. The footer always shows the keys for where you are.</p>
+        </div>
+        <table class="keys">
+          <tr><td>Move between panes</td><td><kbd>F6</kbd> or <kbd>1</kbd>–<kbd>6</kbd></td></tr>
+          <tr><td>Send / cancel</td><td><kbd>Ctrl+J</kbd> / <kbd>c</kbd></td></tr>
+          <tr><td>Keys for this pane</td><td><kbd>?</kbd></td></tr>
+          <tr><td>Command palette</td><td><kbd>Ctrl+K</kbd></td></tr>
+          <tr><td>Vim mode</td><td><kbd>F7</kbd></td></tr>
+          <tr><td>Your own shortcuts</td><td><kbd>F9</kbd></td></tr>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>VeloQL is open source under the <a href="https://github.com/veloql/veloql/blob/main/LICENSE">Apache License 2.0</a>.</span>
+    <span>
+      <a href="https://github.com/veloql/veloql">Source</a> ·
+      <a href="https://github.com/veloql/veloql/blob/main/README.md">README</a> ·
+      <a href="https://github.com/veloql/veloql/blob/main/install.sh">install.sh</a> ·
+      <a href="https://github.com/veloql/veloql/issues">Issues</a>
+    </span>
+  </footer>
+</div>
+<script>
+(function () {
+  var button = document.getElementById("copy");
+  var text = document.getElementById("cmd").textContent;
+  button.addEventListener("click", function () {
+    var done = function () {
+      button.textContent = "Copied";
+      setTimeout(function () { button.textContent = "Copy"; }, 1600);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { select(); });
+    } else {
+      select();
+    }
+  });
+  function select() {
+    var range = document.createRange();
+    range.selectNodeContents(document.getElementById("cmd"));
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    button.textContent = "Press Ctrl+C";
+  }
+})();
+</script>
+</body>
+</html>

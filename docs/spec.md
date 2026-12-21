@@ -942,7 +942,12 @@ copy.
   when the bundled Neovim and the notices disagree, and `make release` when the
   committed notices differ from what `scripts/legal` writes.
 - `install.sh` is the supported install: `curl -fsSL
-  https://raw.githubusercontent.com/veloql/veloql/main/install.sh | sh`. It
+  https://veloql.github.io/install.sh | sh`. The website, veloql.github.io, is
+  the `veloql/veloql.github.io` repository; its content lives here (`site/`
+  and `install.sh`), and the Site workflow copies both there on every change
+  to `main` with a deploy key (`SITE_DEPLOY_KEY`) that can write only that
+  repository. `make screenshot` regenerates `site/screenshot.svg` from the
+  real program. It
   picks the archive for the OS and CPU (the native build under Rosetta),
   refuses musl and glibc older than 2.34, verifies the archive against
   `checksums.txt`, and installs to `~/.local/bin` without `sudo`

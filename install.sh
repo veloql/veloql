@@ -1,7 +1,10 @@
 #!/bin/sh
 # Install VeloQL from its GitHub releases:
 #
-#   curl -fsSL https://raw.githubusercontent.com/veloql/veloql/main/install.sh | sh
+#   curl -fsSL https://veloql.github.io/install.sh | sh
+#
+# veloql.github.io serves this file from github.com/veloql/veloql (the site
+# workflow copies it on every change to main).
 #
 # Options, as environment variables or arguments after `sh -s --`:
 #   VELOQL_VERSION      a release tag such as v0.1.0 (default: the latest)

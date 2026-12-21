@@ -5,7 +5,7 @@ Neovim editor with built-in GraphQL completion, diagnostics and formatting,
 and build them from the schema in a clickable tree. Requests are organized
 into workspaces and tabs, and environments fill in endpoints, tokens and
 variables. The same workspaces work from a command line built for scripts and
-coding agents.
+coding agents. See [veloql.github.io](https://veloql.github.io).
 
 - **One binary.** Release builds embed a pinned, trimmed Neovim and need no
   setup. VeloQL never loads your personal Neovim config.
@@ -26,7 +26,7 @@ coding agents.
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/veloql/veloql/main/install.sh | sh
+curl -fsSL https://veloql.github.io/install.sh | sh
 ```
 
 This installs the latest release for macOS or Linux (Intel or ARM) to

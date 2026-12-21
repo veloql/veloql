@@ -1,4 +1,4 @@
-.PHONY: t t-novet test check vet race integration integration-build integration-build-tui integration-build-race integration-1 integration-2 integration-3 integration-4 integration-5 integration-6 integration-7 integration-8 integration-9 integration-10 integration-native integration-race integration-tail e2e e2e-journeys e2e-serial perf build run setup-editor release check-release notices
+.PHONY: t t-novet test check vet race integration integration-build integration-build-tui integration-build-race integration-1 integration-2 integration-3 integration-4 integration-5 integration-6 integration-7 integration-8 integration-9 integration-10 integration-native integration-race integration-tail e2e e2e-journeys e2e-serial perf build run setup-editor release check-release notices screenshot
 
 # Every save: no Neovim process. Real-editor tests skip themselves under -short.
 t:
@@ -147,6 +147,11 @@ release:
 	go run ./scripts/legal -source dist
 	git diff --quiet -- THIRD_PARTY_NOTICES || { echo 'THIRD_PARTY_NOTICES is stale: commit what scripts/legal wrote' >&2; exit 1; }
 	cd dist && shasum -a 256 *.tar.gz > checksums.txt
+
+# The website's screenshot (site/screenshot.svg): the real program and a real
+# Neovim against a recorded Countries API (internal/tui/testdata/screenshot).
+screenshot:
+	VELOQL_E2E=1 VELOQL_SCREENSHOT=$(CURDIR)/site/screenshot.svg go test -count=1 -run '^TestScreenshot$$' ./internal/tui
 
 # THIRD_PARTY_NOTICES, regenerated after a dependency or Neovim change.
 notices:
