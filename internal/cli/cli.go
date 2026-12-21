@@ -13,8 +13,25 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 )
+
+// Version is the release tag without its "v" (make release sets it with
+// -ldflags -X). Unset, it falls back to the module version of a go install,
+// then to "dev".
+var Version = ""
+
+// CurrentVersion is the version this binary reports.
+func CurrentVersion() string {
+	if Version != "" {
+		return strings.TrimPrefix(Version, "v")
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return strings.TrimPrefix(info.Main.Version, "v")
+	}
+	return "dev"
+}
 
 // Exit codes, the same for every command.
 const (
@@ -39,6 +56,7 @@ func init() {
 		{"check", "[TARGET] [request flags] [--json]", "Validate a request's Query, Variables and Headers against the schema", runCheck},
 		{"fmt", "[FILE...] [--lang graphql|json|jsonc] [-w]", "Format GraphQL or JSON with VeloQL's formatter", runFormat},
 		{"skill", "", "Print the agent skill for this CLI; install it with npx skills add veloql/veloql", runSkill},
+		{"version", "", "Print VeloQL's version", runVersion},
 		{"help", "[COMMAND]", "Show help", runHelp},
 	}
 }
@@ -75,6 +93,22 @@ func usage(w io.Writer) {
 		fmt.Fprintf(w, "  %-8s %s\n", c.name, c.summary)
 	}
 	fmt.Fprintln(w, "\nTARGET is WORKSPACE/TAB (names or ids, as veloql list prints them), or a tab\nname that is unique across workspaces. Run veloql help COMMAND for its flags.\nExit codes: 0 ok, 1 request failed or check found problems, 2 usage or input error.")
+}
+
+func runVersion(e *env, args []string) int {
+	fs := flag.NewFlagSet("version", flag.ContinueOnError)
+	fs.SetOutput(e.stderr)
+	if err := fs.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return exitOK
+		}
+		return exitUsage
+	}
+	if fs.NArg() > 0 {
+		return e.failf(exitUsage, "version takes no arguments")
+	}
+	fmt.Fprintln(e.stdout, "veloql", CurrentVersion())
+	return exitOK
 }
 
 func runHelp(e *env, args []string) int {

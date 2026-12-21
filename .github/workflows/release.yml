@@ -2,7 +2,8 @@ name: Release
 
 # Pushing a tag such as v0.1.0 publishes a GitHub release with every archive
 # make release writes: one per platform, the embedded Neovim's source (the
-# LGPL source obligation, docs/spec.md §13) and the checksums.
+# LGPL source obligation, docs/spec.md §13) and the checksums. A full release
+# (no "-" in the tag) also updates the Homebrew formula in veloql/homebrew-tap.
 on:
   push:
     tags: ['v*']
@@ -25,9 +26,13 @@ jobs:
           go-version-file: go.mod
       - run: make check
       - name: Build the archives and the Neovim source archive
-        run: make release
+        run: make release VERSION="$GITHUB_REF_NAME"
       - name: Start the Linux release binary as a new user would
-        run: make check-release
+        run: make check-release VERSION="$GITHUB_REF_NAME"
+      - name: Require the tag as the reported version
+        run: |
+          got=$(dist/veloql-linux-amd64/veloql version)
+          [ "$got" = "veloql ${GITHUB_REF_NAME#v}" ] || { echo "veloql version printed '$got' for $GITHUB_REF_NAME" >&2; exit 1; }
       - name: Require every release asset
         run: |
           cd dist
@@ -53,3 +58,22 @@ jobs:
           case "$TAG" in *-*) prerelease="--prerelease" ;; esac
           gh release create "$TAG" --verify-tag --generate-notes $prerelease \
             dist/*.tar.gz dist/checksums.txt
+      - name: Update the Homebrew formula
+        if: ${{ !contains(github.ref_name, '-') }}
+        env:
+          DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
+        run: |
+          make formula VERSION="$GITHUB_REF_NAME"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/tap_key
+          chmod 600 ~/.ssh/tap_key
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/tap_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          git clone --depth 1 git@github.com:veloql/homebrew-tap.git tap
+          mkdir -p tap/Formula
+          cp dist/veloql.rb tap/Formula/veloql.rb
+          cd tap
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "veloql $GITHUB_REF_NAME"
+          git push -q origin HEAD:main
+          rm -f ~/.ssh/tap_key

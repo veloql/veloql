@@ -9,6 +9,27 @@
 <meta property="og:description" content="Write GraphQL in a real Neovim editor, build queries from the schema, and send them from your terminal or your scripts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://veloql.github.io/">
+<meta property="og:image" content="https://veloql.github.io/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="VeloQL: a GraphQL client for the terminal, beside a screenshot of its interface.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://veloql.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "VeloQL",
+  "description": "A GraphQL client for the terminal with an embedded Neovim editor, a schema Composer, and a CLI for scripts and coding agents.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS, Linux",
+  "url": "https://veloql.github.io/",
+  "downloadUrl": "https://github.com/veloql/veloql/releases/latest",
+  "codeRepository": "https://github.com/veloql/veloql",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -94,6 +115,8 @@ h1 {
 .install button:hover { color: var(--accent); }
 .install button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .facts { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.facts + .facts { margin-top: 4px; }
+.facts code { color: var(--body); }
 
 .shot {
   margin: 24px 0 72px;
@@ -174,6 +197,7 @@ footer a:hover { color: var(--text); }
         <pre id="cmd">curl -fsSL https://veloql.github.io/install.sh | sh</pre>
         <button type="button" id="copy" aria-label="Copy the install command">Copy</button>
       </div>
+      <p class="facts">Or with Homebrew: <code>brew install veloql/tap/veloql</code></p>
       <p class="facts">macOS and Linux, Intel and ARM · one binary with Neovim built in · Apache-2.0</p>
     </div>
 

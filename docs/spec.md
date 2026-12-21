@@ -888,7 +888,8 @@ agent. VeloQL has no installer of its own; `veloql skill` prints the embedded
 copy.
 
 - Commands: `list`, `show TARGET`, `send [TARGET]`, `schema [TARGET]`,
-  `check [TARGET]`, `fmt [FILE...]`, `skill`, `help`. Each takes
+  `check [TARGET]`, `fmt [FILE...]`, `skill`, `version` (also `--version`),
+  `help`. Each takes
   `--state` like the TUI; session commands take `--json`, which prints one
   JSON value.
 - TARGET is `Workspace/Tab` by names or ids (a name may contain `/`), or a
@@ -947,7 +948,13 @@ copy.
   and `install.sh`), and the Site workflow copies both there on every change
   to `main` with a deploy key (`SITE_DEPLOY_KEY`) that can write only that
   repository. `make screenshot` regenerates `site/screenshot.svg` from the
-  real program. It
+  real program; `site/og.png` is the link preview and GitHub social preview.
+- Each full release (a tag without `-`) also writes the Homebrew formula
+  (`scripts/homebrew-formula.sh`, `make formula`) to `veloql/homebrew-tap`
+  with its own deploy key (`TAP_DEPLOY_KEY`), so `brew install
+  veloql/tap/veloql` installs the same archives as `install.sh`. The formula's
+  test runs `veloql version`, which prints the tag (set with `-ldflags -X`
+  by `make release VERSION=…`). It
   picks the archive for the OS and CPU (the native build under Rosetta),
   refuses musl and glibc older than 2.34, verifies the archive against
   `checksums.txt`, and installs to `~/.local/bin` without `sudo`

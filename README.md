@@ -35,8 +35,14 @@ This installs the latest release for macOS or Linux (Intel or ARM) to
 directory, run `curl -fsSL …/install.sh | VELOQL_VERSION=v0.1.0
 VELOQL_INSTALL_DIR=/usr/local/bin sh`.
 
-On macOS this works without notarization, because macOS only quarantines files
-downloaded by apps such as browsers, not by `curl`. If you download an archive
+Or with [Homebrew](https://brew.sh), on macOS or Linux:
+
+```sh
+brew install veloql/tap/veloql
+```
+
+On macOS both work without notarization, because macOS only quarantines files
+downloaded by apps such as browsers, not by `curl` or Homebrew. If you download an archive
 from the [releases page](https://github.com/veloql/veloql/releases) in a
 browser instead, clear the flag once with `xattr -d com.apple.quarantine
 veloql`.
@@ -117,6 +123,7 @@ veloql check "Shop/Orders" --query-file q.graphql   # syntax, schema and Variabl
 veloql send "Shop/Orders" --variables '{"first": 5}' --json
 veloql send --url https://api.example.com/graphql --query '{ __typename }'
 veloql fmt query.graphql                            # format; -w writes back
+veloql version                                      # the installed version
 ```
 
 Request flags (`--query`, `--variables`, `-H 'Name: value'`, `--operation`,

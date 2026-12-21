@@ -14,6 +14,9 @@ import (
 func main() {
 	// A command name first runs the CLI (internal/cli): no terminal, no
 	// Neovim. Anything else, flags included, opens the TUI.
+	if len(os.Args) == 2 && (os.Args[1] == "--version" || os.Args[1] == "-version") {
+		os.Args[1] = "version"
+	}
 	if len(os.Args) > 1 && cli.IsCommand(os.Args[1]) {
 		os.Exit(cli.Main(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 	}

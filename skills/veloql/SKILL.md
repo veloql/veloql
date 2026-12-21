@@ -47,6 +47,7 @@ interactive TUI, which an agent cannot drive.
 | `veloql send [TARGET] [request flags] [-i] [--json]` | send and print the response |
 | `veloql fmt [FILE...] [--lang graphql\|json\|jsonc] [-w]` | format; reads stdin without FILE |
 | `veloql help [COMMAND]` | flags of a command |
+| `veloql version` | the installed version, for bug reports |
 
 **TARGET** is `Workspace/Tab`, by the names or the ids that `list --json`
 prints. A tab name that only one workspace has also works. Quote it when it

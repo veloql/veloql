@@ -1,4 +1,4 @@
-.PHONY: t t-novet test check vet race integration integration-build integration-build-tui integration-build-race integration-1 integration-2 integration-3 integration-4 integration-5 integration-6 integration-7 integration-8 integration-9 integration-10 integration-native integration-race integration-tail e2e e2e-journeys e2e-serial perf build run setup-editor release check-release notices screenshot
+.PHONY: t t-novet test check vet race integration integration-build integration-build-tui integration-build-race integration-1 integration-2 integration-3 integration-4 integration-5 integration-6 integration-7 integration-8 integration-9 integration-10 integration-native integration-race integration-tail e2e e2e-journeys e2e-serial perf build run setup-editor release check-release notices screenshot formula
 
 # Every save: no Neovim process. Real-editor tests skip themselves under -short.
 t:
@@ -135,18 +135,24 @@ setup-editor:
 # The bundles and binaries are build outputs (.gitignore). The archives carry
 # no macOS extended attributes, which GNU tar would warn about on Linux.
 RELEASE_TARGETS = darwin/amd64 darwin/arm64 linux/amd64 linux/arm64
+# The version veloql version reports; the release workflow passes the tag.
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 
 release:
 	go run ./scripts/nvim-bundle
 	for t in $(RELEASE_TARGETS); do \
 		name=veloql-$${t%/*}-$${t#*/}; rm -rf dist/$$name; mkdir -p dist/$$name || exit 1; \
-		CGO_ENABLED=0 GOOS=$${t%/*} GOARCH=$${t#*/} go build -tags veloql_release -trimpath -o dist/$$name/veloql ./cmd/veloql || exit 1; \
+		CGO_ENABLED=0 GOOS=$${t%/*} GOARCH=$${t#*/} go build -tags veloql_release -trimpath -ldflags "-X github.com/veloql/veloql/internal/cli.Version=$(VERSION)" -o dist/$$name/veloql ./cmd/veloql || exit 1; \
 		cp LICENSE NOTICE THIRD_PARTY_NOTICES README.md dist/$$name/ || exit 1; \
 		COPYFILE_DISABLE=1 tar --no-xattrs -czf dist/$$name.tar.gz -C dist $$name || exit 1; \
 	done
 	go run ./scripts/legal -source dist
 	git diff --quiet -- THIRD_PARTY_NOTICES || { echo 'THIRD_PARTY_NOTICES is stale: commit what scripts/legal wrote' >&2; exit 1; }
 	cd dist && shasum -a 256 *.tar.gz > checksums.txt
+
+# The Homebrew formula for the archives in dist/ (veloql/homebrew-tap).
+formula:
+	sh scripts/homebrew-formula.sh "$(VERSION)" dist/checksums.txt > dist/veloql.rb
 
 # The website's screenshot (site/screenshot.svg): the real program and a real
 # Neovim against a recorded Countries API (internal/tui/testdata/screenshot).
@@ -161,5 +167,5 @@ notices:
 # with an empty HOME, starts and sends a request (this machine, not a clean one).
 check-release:
 	go run ./scripts/nvim-bundle -only $$(go env GOOS)/$$(go env GOARCH)
-	CGO_ENABLED=0 go build -tags veloql_release -trimpath -o dist/veloql-$$(go env GOOS)-$$(go env GOARCH)/veloql ./cmd/veloql
+	CGO_ENABLED=0 go build -tags veloql_release -trimpath -ldflags "-X github.com/veloql/veloql/internal/cli.Version=$(VERSION)" -o dist/veloql-$$(go env GOOS)-$$(go env GOARCH)/veloql ./cmd/veloql
 	python3 scripts/check_release.py --binary dist/veloql-$$(go env GOOS)-$$(go env GOARCH)/veloql

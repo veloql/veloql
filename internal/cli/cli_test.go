@@ -396,3 +396,19 @@ func TestSkillNamesOnlyRealCommands(t *testing.T) {
 		}
 	}
 }
+
+func TestVersionPrintsTheStampedVersion(t *testing.T) {
+	saved := Version
+	t.Cleanup(func() { Version = saved })
+	Version = "v1.2.3"
+	if r := run(t, "", "version"); r.code != exitOK || r.stdout != "veloql 1.2.3\n" {
+		t.Fatalf("version: exit %d %q %q", r.code, r.stdout, r.stderr)
+	}
+	Version = ""
+	if got := CurrentVersion(); got == "" {
+		t.Fatal("an unstamped build reports an empty version")
+	}
+	if r := run(t, "", "version", "extra"); r.code != exitUsage {
+		t.Fatalf("version extra: exit %d", r.code)
+	}
+}

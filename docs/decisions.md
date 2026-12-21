@@ -5,6 +5,7 @@ rules themselves are in [spec.md](spec.md).
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-21 | Releases also publish a Homebrew formula to `veloql/homebrew-tap`, and `veloql version` prints the release tag | `brew search` is how many macOS users find tools; a tap needs no popularity threshold, unlike homebrew-core. The formula test and bug reports need a version the binary can report |
 | 2026-12-21 | The website is the organization site veloql.github.io, published from `site/` here by the Site workflow; its screenshot is the real program (`make screenshot`) | One short install URL (`veloql.github.io/install.sh`) and one source for the page and the installer; a recorded Countries API keeps the screenshot reproducible offline and free of anyone's trademark |
 | 2026-12-21 | Install with one `curl … install.sh \| sh`, to `~/.local/bin`, checksum-verified; no notarization | A download-unpack-sudo sequence put people off. Files `curl` writes are not quarantined, so unsigned (ad-hoc signed on Apple silicon) binaries run without an Apple Developer account |
 | 2026-12-21 | VeloQL is Apache-2.0; releases are archives carrying LICENSE, NOTICE and THIRD_PARTY_NOTICES | A permissive license with an explicit patent grant from contributors, matching the Neovim it embeds; bare binaries carried no notices for the modules they link |
