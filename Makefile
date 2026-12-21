@@ -132,7 +132,8 @@ setup-editor:
 	sh scripts/setup_editor.sh
 
 # Release builds embed a trimmed, pinned Neovim per OS and architecture.
-# The bundles and binaries are build outputs (.gitignore).
+# The bundles and binaries are build outputs (.gitignore). The archives carry
+# no macOS extended attributes, which GNU tar would warn about on Linux.
 RELEASE_TARGETS = darwin/amd64 darwin/arm64 linux/amd64 linux/arm64
 
 release:
@@ -141,7 +142,7 @@ release:
 		name=veloql-$${t%/*}-$${t#*/}; rm -rf dist/$$name; mkdir -p dist/$$name || exit 1; \
 		CGO_ENABLED=0 GOOS=$${t%/*} GOARCH=$${t#*/} go build -tags veloql_release -trimpath -o dist/$$name/veloql ./cmd/veloql || exit 1; \
 		cp LICENSE NOTICE THIRD_PARTY_NOTICES README.md dist/$$name/ || exit 1; \
-		tar -czf dist/$$name.tar.gz -C dist $$name || exit 1; \
+		COPYFILE_DISABLE=1 tar --no-xattrs -czf dist/$$name.tar.gz -C dist $$name || exit 1; \
 	done
 	go run ./scripts/legal -source dist
 	git diff --quiet -- THIRD_PARTY_NOTICES || { echo 'THIRD_PARTY_NOTICES is stale: commit what scripts/legal wrote' >&2; exit 1; }

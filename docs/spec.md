@@ -941,6 +941,16 @@ copy.
   change leaves the notices stale, `TestThirdPartyNoticesDescribeTheEmbeddedNeovim`
   when the bundled Neovim and the notices disagree, and `make release` when the
   committed notices differ from what `scripts/legal` writes.
+- `install.sh` is the supported install: `curl -fsSL
+  https://raw.githubusercontent.com/veloql/veloql/main/install.sh | sh`. It
+  picks the archive for the OS and CPU (the native build under Rosetta),
+  refuses musl and glibc older than 2.34, verifies the archive against
+  `checksums.txt`, and installs to `~/.local/bin` without `sudo`
+  (`VELOQL_VERSION`, `VELOQL_INSTALL_DIR`). macOS does not quarantine files
+  `curl` writes, so Gatekeeper never sees the binary and releases need no
+  notarization. Apple silicon still requires a signature: the Go linker
+  ad-hoc signs `darwin/arm64` binaries, and Neovim's arm64 binary is ad-hoc
+  signed too. Archives carry no macOS extended attributes.
 - A Neovim bump updates the version and four hashes in `scripts/nvim-bundle`,
   the version and source hash in `scripts/legal` (then `make notices`, and a
   check that the linked libraries in `linkedDeps` still match the release

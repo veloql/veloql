@@ -25,24 +25,25 @@ coding agents.
 
 ## Install
 
-Download the archive for your platform from the
-[latest release](https://github.com/veloql/veloql/releases/latest), unpack
-it, and put `veloql` on your `PATH`:
-
 ```sh
-curl -fsSL https://github.com/veloql/veloql/releases/latest/download/veloql-darwin-arm64.tar.gz | tar -xz
-sudo mv veloql-darwin-arm64/veloql /usr/local/bin/
+curl -fsSL https://raw.githubusercontent.com/veloql/veloql/main/install.sh | sh
 ```
 
-Archives exist for `darwin-arm64`, `darwin-amd64`, `linux-amd64` and
-`linux-arm64`. Verify a download against the release's `checksums.txt`.
+This installs the latest release for macOS or Linux (Intel or ARM) to
+`~/.local/bin`, after checking it against the release's checksums. It needs no
+`sudo` and nothing else installed: Neovim is built in. To pick a version or a
+directory, run `curl -fsSL …/install.sh | VELOQL_VERSION=v0.1.0
+VELOQL_INSTALL_DIR=/usr/local/bin sh`.
 
-- **macOS:** the binaries are not yet signed or notarized. `curl` and `tar` do
-  not quarantine files. After a browser download, clear the flag with
-  `xattr -d com.apple.quarantine veloql`.
-- **Linux:** the embedded Neovim needs glibc 2.34 or newer (Ubuntu 22.04,
-  Debian 12, RHEL 9 and later). On musl systems such as Alpine, set
-  `VELOQL_NVIM` to a Neovim 0.12+ built for them.
+On macOS this works without notarization, because macOS only quarantines files
+downloaded by apps such as browsers, not by `curl`. If you download an archive
+from the [releases page](https://github.com/veloql/veloql/releases) in a
+browser instead, clear the flag once with `xattr -d com.apple.quarantine
+veloql`.
+
+On Linux, the built-in Neovim needs glibc 2.34 or newer (Ubuntu 22.04, Debian
+12, RHEL 9 and later). On musl systems such as Alpine, build from source and
+set `VELOQL_NVIM` to a Neovim 0.12+ built for them.
 
 To build from source, see [Develop](#develop).
 
