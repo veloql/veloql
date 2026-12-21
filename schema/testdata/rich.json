@@ -1,0 +1,290 @@
+{
+  "data": {
+    "__schema": {
+      "description": "Veloql compatibility fixture",
+      "queryType": {
+        "name": "Query"
+      },
+      "mutationType": {
+        "name": "Mutation"
+      },
+      "subscriptionType": {
+        "name": "Subscription"
+      },
+      "types": [
+        {
+          "kind": "OBJECT",
+          "name": "Query",
+          "fields": [
+            {
+              "name": "user",
+              "description": "Find a person.",
+              "args": [
+                {
+                  "name": "id",
+                  "description": "Stable ID",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "ID"
+                    }
+                  }
+                }
+              ],
+              "type": {
+                "kind": "OBJECT",
+                "name": "User"
+              }
+            },
+            {
+              "name": "search",
+              "args": [
+                {
+                  "name": "filter",
+                  "type": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "Filter"
+                  }
+                },
+                {
+                  "name": "options",
+                  "type": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "Options"
+                  }
+                }
+              ],
+              "type": {
+                "kind": "NON_NULL",
+                "ofType": {
+                  "kind": "LIST",
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "ofType": {
+                      "kind": "UNION",
+                      "name": "SearchResult"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "OBJECT",
+          "name": "Mutation",
+          "fields": [
+            {
+              "name": "rename",
+              "args": [
+                {
+                  "name": "name",
+                  "type": {
+                    "kind": "SCALAR",
+                    "name": "String"
+                  }
+                }
+              ],
+              "type": {
+                "kind": "OBJECT",
+                "name": "User"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "OBJECT",
+          "name": "Subscription",
+          "fields": [
+            {
+              "name": "changed",
+              "type": {
+                "kind": "OBJECT",
+                "name": "User"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "OBJECT",
+          "name": "User",
+          "description": "A person in the workspace.",
+          "interfaces": [
+            {
+              "kind": "INTERFACE",
+              "name": "Node"
+            }
+          ],
+          "fields": [
+            {
+              "name": "id",
+              "type": {
+                "kind": "NON_NULL",
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "ID"
+                }
+              }
+            },
+            {
+              "name": "name",
+              "description": "Display name.",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            },
+            {
+              "name": "friends",
+              "description": "Other people.",
+              "type": {
+                "kind": "LIST",
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "User"
+                }
+              }
+            },
+            {
+              "name": "legacyName",
+              "isDeprecated": true,
+              "deprecationReason": "Use name",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            },
+            {
+              "name": "created",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Date"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "INTERFACE",
+          "name": "Node",
+          "fields": [
+            {
+              "name": "id",
+              "type": {
+                "kind": "NON_NULL",
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "ID"
+                }
+              }
+            }
+          ],
+          "possibleTypes": [
+            {
+              "kind": "OBJECT",
+              "name": "User"
+            }
+          ]
+        },
+        {
+          "kind": "UNION",
+          "name": "SearchResult",
+          "possibleTypes": [
+            {
+              "kind": "OBJECT",
+              "name": "User"
+            }
+          ]
+        },
+        {
+          "kind": "INPUT_OBJECT",
+          "name": "Filter",
+          "isOneOf": true,
+          "inputFields": [
+            {
+              "name": "name",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            },
+            {
+              "name": "id",
+              "type": {
+                "kind": "SCALAR",
+                "name": "ID"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "ENUM",
+          "name": "Role",
+          "enumValues": [
+            {
+              "name": "ADMIN"
+            },
+            {
+              "name": "ROOT",
+              "isDeprecated": true,
+              "deprecationReason": "Use ADMIN"
+            }
+          ]
+        },
+        {
+          "kind": "SCALAR",
+          "name": "Date",
+          "description": "An ISO date.",
+          "specifiedByURL": "https://example.test/date"
+        },
+        {
+          "kind": "SCALAR",
+          "name": "String"
+        },
+        {
+          "kind": "SCALAR",
+          "name": "ID"
+        },
+        {
+          "kind": "INPUT_OBJECT",
+          "name": "Options",
+          "inputFields": [
+            {
+              "name": "roles",
+              "defaultValue": "[ADMIN]",
+              "isDeprecated": true,
+              "deprecationReason": "Use name",
+              "type": {
+                "kind": "LIST",
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "Role"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "directives": [
+        {
+          "name": "trace",
+          "description": "Record tracing data.",
+          "isRepeatable": true,
+          "locations": [
+            "FIELD"
+          ],
+          "args": [
+            {
+              "name": "label",
+              "defaultValue": "\"request\"",
+              "type": {
+                "kind": "SCALAR",
+                "name": "String"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

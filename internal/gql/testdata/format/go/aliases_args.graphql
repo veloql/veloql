@@ -1,0 +1,8 @@
+query {
+  a: country(code: "IN") {
+    n: name(lang: "en")
+  }
+  b: countries(filter: { code: { eq: "US" } }) {
+    code
+  }
+}

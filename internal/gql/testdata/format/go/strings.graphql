@@ -1,0 +1,11 @@
+query {
+  country(code: "a \"quoted\" \\ value \u00e9") {
+    name
+  }
+  search(text: """
+  block
+    string with "quotes" \"""
+""") {
+    id
+  }
+}

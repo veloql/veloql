@@ -1,0 +1,9 @@
+query {
+  countries {
+    code
+    name
+    continent {
+      name
+    }
+  }
+}

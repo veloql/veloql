@@ -1,0 +1,8 @@
+VeloQL
+Copyright 2026 The VeloQL Authors
+
+This product includes software developed by The VeloQL Authors
+(https://github.com/veloql/veloql).
+
+Release binaries embed Neovim and statically link third-party Go modules.
+Their licenses and notices are in THIRD_PARTY_NOTICES.

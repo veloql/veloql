@@ -1,0 +1,1 @@
+query { countries { code continent { name } . } }

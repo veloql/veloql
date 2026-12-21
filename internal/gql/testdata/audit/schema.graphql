@@ -1,0 +1,31 @@
+# Local completion fixture; no endpoint or downloaded schema is needed.
+type Query {
+  countries(filter: CountryFilterInput = {}): [Country!]!
+  country(code: ID!): Country
+  continents: [Continent!]!
+  test(region: Region, enabled: Boolean, count: Int): Country
+  place: Place
+  node: Named
+}
+
+type Country {
+  code: ID!
+  name(lang: String): String!
+  native: String!
+  awsRegion: String!
+  continent: Continent!
+  languages: [Language!]!
+}
+
+type Continent { name: String! }
+type Language { name: String! }
+input CountryFilterInput {
+  code: StringQueryOperatorInput
+  name: StringQueryOperatorInput
+}
+input StringQueryOperatorInput { eq: String }
+
+enum Region { ASIA EUROPE }
+union Place = Country | Continent
+interface Named { name: String! }
+type City implements Named { name: String! population: Int }

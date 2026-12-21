@@ -1,0 +1,49 @@
+"""A local, fictional directory for exploring VeloQL's Composer and editors."""
+schema { query: Query mutation: Mutation }
+
+"""Browse people, exercise slow requests, or generate a large response."""
+type Query {
+  """Find a person by their stable identifier."""
+  user(id: ID!): User
+  """A paginated directory. Try changing the limit in Variables."""
+  users(limit: Int = 20): [User!]!
+  """Wait before returning. Use Send, then Cancel while this is running."""
+  delayedUser(id: ID!, seconds: Int = 20): User
+  """Return partial data with a GraphQL error."""
+  failure: String
+  """Generate many rows for vertical and horizontal Response scrolling."""
+  largeResponse(rows: Int = 2000): [String!]!
+  """Echo a value from your selected environment."""
+  echo(value: String!): String!
+}
+
+type Mutation {
+  """Rename a fictional person for the lifetime of the local service."""
+  rename(id: ID!, name: String!): User
+}
+
+"""A fictional member of the playground team."""
+type User {
+  id: ID!
+  """The person's display name. Unicode names are intentional."""
+  name: String!
+  email: String!
+  role: Role!
+  active: Boolean!
+  created: Date!
+  """Other members of the team."""
+  friends: [User!]!
+  legacyName: String @deprecated(reason: "Use name instead.")
+}
+
+"""An ISO 8601 calendar date."""
+scalar Date @specifiedBy(url: "https://www.rfc-editor.org/rfc/rfc3339")
+
+enum Role {
+  """Can manage the fictional workspace."""
+  ADMIN
+  """Can read and edit requests."""
+  MEMBER
+  """Can inspect saved responses."""
+  VIEWER
+}

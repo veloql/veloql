@@ -1,0 +1,9 @@
+# Leading comment
+query   Countries($code: ID!  # trailing on var
+) {
+  # inside selection
+  country(code:$code){ name   # after name
+    code }
+  # before close
+}
+# final comment

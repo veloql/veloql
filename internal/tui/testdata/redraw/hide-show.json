@@ -1,0 +1,2826 @@
+[
+ [
+  "MARK",
+  "populate"
+ ],
+ [
+  "option_set",
+  [
+   "ambiwidth",
+   "single"
+  ],
+  [
+   "arabicshape",
+   true
+  ],
+  [
+   "emoji",
+   true
+  ],
+  [
+   "guifont",
+   "SF Mono,Menlo,Monaco,Courier New,monospace"
+  ],
+  [
+   "guifontwide",
+   ""
+  ],
+  [
+   "linespace",
+   0
+  ],
+  [
+   "mousefocus",
+   false
+  ],
+  [
+   "mousehide",
+   true
+  ],
+  [
+   "mousemoveevent",
+   false
+  ],
+  [
+   "pumblend",
+   0
+  ],
+  [
+   "showtabline",
+   1
+  ],
+  [
+   "termguicolors",
+   false
+  ],
+  [
+   "termsync",
+   true
+  ],
+  [
+   "ttimeout",
+   true
+  ],
+  [
+   "ttimeoutlen",
+   50
+  ],
+  [
+   "verbose",
+   0
+  ]
+ ],
+ [
+  "set_icon",
+  [
+   ""
+  ]
+ ],
+ [
+  "set_title",
+  [
+   ""
+  ]
+ ],
+ [
+  "chdir",
+  [
+   "/home/user/veloql/internal/tui"
+  ]
+ ],
+ [
+  "option_set",
+  [
+   "ext_linegrid",
+   true
+  ],
+  [
+   "ext_multigrid",
+   true
+  ],
+  [
+   "ext_hlstate",
+   false
+  ],
+  [
+   "ext_termcolors",
+   false
+  ]
+ ],
+ [
+  "hl_attr_define",
+  [
+   1,
+   {},
+   {},
+   []
+  ],
+  [
+   2,
+   {
+    "bold": true
+   },
+   {
+    "bold": true
+   },
+   []
+  ],
+  [
+   3,
+   {
+    "blend": 0,
+    "reverse": true
+   },
+   {
+    "blend": 0,
+    "reverse": true,
+    "underline": true
+   },
+   []
+  ],
+  [
+   4,
+   {
+    "reverse": true
+   },
+   {
+    "reverse": true
+   },
+   []
+  ],
+  [
+   5,
+   {
+    "bold": true
+   },
+   {},
+   []
+  ],
+  [
+   6,
+   {
+    "underline": true
+   },
+   {
+    "underline": true
+   },
+   []
+  ],
+  [
+   7,
+   {
+    "italic": true
+   },
+   {
+    "italic": true
+   },
+   []
+  ],
+  [
+   8,
+   {
+    "strikethrough": true
+   },
+   {
+    "strikethrough": true
+   },
+   []
+  ],
+  [
+   9,
+   {
+    "nocombine": true,
+    "underdouble": true
+   },
+   {
+    "nocombine": true,
+    "underdouble": true
+   },
+   []
+  ],
+  [
+   10,
+   {
+    "nocombine": true,
+    "underline": true
+   },
+   {
+    "nocombine": true,
+    "underline": true
+   },
+   []
+  ],
+  [
+   11,
+   {
+    "background": 14738154,
+    "foreground": 1316379
+   },
+   {},
+   []
+  ],
+  [
+   12,
+   {
+    "background": 1316379,
+    "foreground": 14738154
+   },
+   {},
+   []
+  ],
+  [
+   13,
+   {
+    "background": 1316379,
+    "foreground": 1316379,
+    "nocombine": true,
+    "special": 14738154,
+    "underdouble": true
+   },
+   {
+    "nocombine": true,
+    "underdouble": true
+   },
+   []
+  ],
+  [
+   14,
+   {
+    "background": 1316379,
+    "foreground": 1316379,
+    "nocombine": true,
+    "special": 14738154,
+    "underline": true
+   },
+   {
+    "nocombine": true,
+    "underline": true
+   },
+   []
+  ],
+  [
+   15,
+   {
+    "foreground": 11794112
+   },
+   {
+    "foreground": 10
+   },
+   []
+  ],
+  [
+   16,
+   {
+    "foreground": 9238775
+   },
+   {
+    "foreground": 14
+   },
+   []
+  ],
+  [
+   17,
+   {
+    "background": 5198424
+   },
+   {
+    "reverse": true
+   },
+   []
+  ],
+  [
+   18,
+   {
+    "foreground": 5198424
+   },
+   {},
+   []
+  ],
+  [
+   19,
+   {
+    "background": 16572564,
+    "foreground": 460813
+   },
+   {
+    "background": 11,
+    "foreground": 0
+   },
+   []
+  ],
+  [
+   20,
+   {
+    "background": 2895411
+   },
+   {},
+   []
+  ],
+  [
+   21,
+   {
+    "background": 21795,
+    "foreground": 15659512
+   },
+   {
+    "background": 10,
+    "foreground": 0
+   },
+   []
+  ],
+  [
+   22,
+   {
+    "background": 5198424,
+    "foreground": 15659512
+   },
+   {},
+   []
+  ],
+  [
+   23,
+   {
+    "bold": true,
+    "foreground": 16761017
+   },
+   {
+    "bold": true,
+    "foreground": 9
+   },
+   []
+  ],
+  [
+   24,
+   {
+    "background": 29555,
+    "foreground": 15659512
+   },
+   {
+    "background": 14,
+    "foreground": 0
+   },
+   []
+  ],
+  [
+   25,
+   {
+    "foreground": 16761017
+   },
+   {
+    "foreground": 9
+   },
+   []
+  ],
+  [
+   26,
+   {
+    "background": 5198424,
+    "blend": 80
+   },
+   {
+    "background": 0,
+    "blend": 80
+   },
+   []
+  ],
+  [
+   27,
+   {
+    "background": 5198424,
+    "blend": 100
+   },
+   {
+    "background": 0,
+    "blend": 100
+   },
+   []
+  ],
+  [
+   28,
+   {
+    "background": 460813,
+    "foreground": 10198692
+   },
+   {},
+   []
+  ],
+  [
+   29,
+   {
+    "background": 5198424,
+    "bold": true
+   },
+   {
+    "bold": true,
+    "underline": true
+   },
+   []
+  ],
+  [
+   30,
+   {
+    "background": 460813
+   },
+   {},
+   []
+  ],
+  [
+   31,
+   {
+    "background": 2895411
+   },
+   {
+    "reverse": true
+   },
+   []
+  ],
+  [
+   32,
+   {
+    "background": 5198424
+   },
+   {},
+   []
+  ],
+  [
+   33,
+   {
+    "background": 7033600
+   },
+   {
+    "background": 11,
+    "foreground": 0
+   },
+   []
+  ],
+  [
+   34,
+   {
+    "background": 21795
+   },
+   {
+    "background": 10,
+    "foreground": 0
+   },
+   []
+  ],
+  [
+   35,
+   {
+    "background": 5832712
+   },
+   {
+    "background": 9,
+    "foreground": 0
+   },
+   []
+  ],
+  [
+   36,
+   {
+    "background": 7033600,
+    "foreground": 15659512
+   },
+   {
+    "background": 11,
+    "foreground": 0
+   },
+   []
+  ],
+  [
+   37,
+   {
+    "special": 16761017,
+    "undercurl": true
+   },
+   {
+    "undercurl": true
+   },
+   []
+  ],
+  [
+   38,
+   {
+    "special": 16572564,
+    "undercurl": true
+   },
+   {
+    "undercurl": true
+   },
+   []
+  ],
+  [
+   39,
+   {
+    "special": 11794112,
+    "undercurl": true
+   },
+   {
+    "undercurl": true
+   },
+   []
+  ],
+  [
+   40,
+   {
+    "special": 9238775,
+    "undercurl": true
+   },
+   {
+    "undercurl": true
+   },
+   []
+  ],
+  [
+   41,
+   {
+    "background": 5198424,
+    "foreground": 14738154
+   },
+   {
+    "reverse": true
+   },
+   []
+  ],
+  [
+   42,
+   {
+    "background": 2895411,
+    "foreground": 12895949
+   },
+   {
+    "bold": true,
+    "underline": true
+   },
+   []
+  ],
+  [
+   43,
+   {
+    "bold": true,
+    "foreground": 14738154
+   },
+   {
+    "bold": true
+   },
+   []
+  ],
+  [
+   44,
+   {
+    "background": 5198424
+   },
+   {
+    "background": 15,
+    "foreground": 0
+   },
+   []
+  ],
+  [
+   45,
+   {
+    "foreground": 16572564
+   },
+   {
+    "foreground": 11
+   },
+   []
+  ],
+  [
+   46,
+   {
+    "background": 460813,
+    "bold": true,
+    "foreground": 10198692
+   },
+   {
+    "bold": true
+   },
+   []
+  ],
+  [
+   47,
+   {
+    "background": 460813,
+    "foreground": 10198692
+   },
+   {
+    "bold": true
+   },
+   []
+  ],
+  [
+   48,
+   {
+    "foreground": 14738154
+   },
+   {},
+   []
+  ],
+  [
+   49,
+   {
+    "foreground": 10198692
+   },
+   {},
+   []
+  ],
+  [
+   50,
+   {
+    "foreground": 10935295
+   },
+   {
+    "foreground": 12
+   },
+   []
+  ],
+  [
+   51,
+   {
+    "background": 5832712,
+    "foreground": 15659512
+   },
+   {
+    "background": 9,
+    "foreground": 0
+   },
+   []
+  ],
+  [
+   52,
+   {
+    "special": 16761017,
+    "underline": true
+   },
+   {
+    "underline": true
+   },
+   []
+  ],
+  [
+   53,
+   {
+    "special": 16572564,
+    "underline": true
+   },
+   {
+    "underline": true
+   },
+   []
+  ],
+  [
+   54,
+   {
+    "special": 9238775,
+    "underline": true
+   },
+   {
+    "underline": true
+   },
+   []
+  ],
+  [
+   55,
+   {
+    "special": 10935295,
+    "underline": true
+   },
+   {
+    "underline": true
+   },
+   []
+  ],
+  [
+   56,
+   {
+    "special": 11794112,
+    "underline": true
+   },
+   {
+    "underline": true
+   },
+   []
+  ],
+  [
+   57,
+   {
+    "special": 16761017,
+    "strikethrough": true
+   },
+   {
+    "strikethrough": true
+   },
+   []
+  ],
+  [
+   58,
+   {
+    "background": 16711680,
+    "foreground": 16711680
+   },
+   {
+    "background": 9,
+    "foreground": 9
+   },
+   []
+  ]
+ ],
+ [
+  "hl_group_set",
+  [
+   "",
+   0
+  ],
+  [
+   "SpecialKey",
+   1
+  ],
+  [
+   "EndOfBuffer",
+   1
+  ],
+  [
+   "TermCursor",
+   1
+  ],
+  [
+   "NonText",
+   1
+  ],
+  [
+   "Directory",
+   1
+  ],
+  [
+   "ErrorMsg",
+   1
+  ],
+  [
+   "IncSearch",
+   1
+  ],
+  [
+   "Search",
+   1
+  ],
+  [
+   "CurSearch",
+   1
+  ],
+  [
+   "MoreMsg",
+   1
+  ],
+  [
+   "ModeMsg",
+   1
+  ],
+  [
+   "LineNr",
+   1
+  ],
+  [
+   "LineNrAbove",
+   1
+  ],
+  [
+   "LineNrBelow",
+   1
+  ],
+  [
+   "CursorLineNr",
+   1
+  ],
+  [
+   "CursorLineSign",
+   1
+  ],
+  [
+   "CursorLineFold",
+   1
+  ],
+  [
+   "Question",
+   1
+  ],
+  [
+   "StatusLine",
+   1
+  ],
+  [
+   "StatusLineNC",
+   1
+  ],
+  [
+   "WinSeparator",
+   1
+  ],
+  [
+   "VertSplit",
+   1
+  ],
+  [
+   "Title",
+   1
+  ],
+  [
+   "Visual",
+   1
+  ],
+  [
+   "VisualNC",
+   1
+  ],
+  [
+   "WarningMsg",
+   1
+  ],
+  [
+   "WildMenu",
+   1
+  ],
+  [
+   "Folded",
+   1
+  ],
+  [
+   "FoldColumn",
+   1
+  ],
+  [
+   "DiffAdd",
+   1
+  ],
+  [
+   "DiffChange",
+   1
+  ],
+  [
+   "DiffDelete",
+   1
+  ],
+  [
+   "DiffText",
+   1
+  ],
+  [
+   "DiffTextAdd",
+   1
+  ],
+  [
+   "SignColumn",
+   1
+  ],
+  [
+   "Conceal",
+   1
+  ],
+  [
+   "SpellBad",
+   1
+  ],
+  [
+   "SpellCap",
+   1
+  ],
+  [
+   "SpellRare",
+   1
+  ],
+  [
+   "SpellLocal",
+   1
+  ],
+  [
+   "Pmenu",
+   1
+  ],
+  [
+   "PmenuSel",
+   1
+  ],
+  [
+   "PmenuMatch",
+   1
+  ],
+  [
+   "PmenuMatchSel",
+   1
+  ],
+  [
+   "PmenuKind",
+   1
+  ],
+  [
+   "PmenuKindSel",
+   1
+  ],
+  [
+   "PmenuExtra",
+   1
+  ],
+  [
+   "PmenuExtraSel",
+   1
+  ],
+  [
+   "PmenuSbar",
+   1
+  ],
+  [
+   "PmenuThumb",
+   1
+  ],
+  [
+   "PmenuBorder",
+   1
+  ],
+  [
+   "TabLine",
+   1
+  ],
+  [
+   "TabLineSel",
+   1
+  ],
+  [
+   "TabLineFill",
+   1
+  ],
+  [
+   "CursorColumn",
+   1
+  ],
+  [
+   "CursorLine",
+   1
+  ],
+  [
+   "ColorColumn",
+   1
+  ],
+  [
+   "QuickFixLine",
+   1
+  ],
+  [
+   "Whitespace",
+   1
+  ],
+  [
+   "NormalNC",
+   0
+  ],
+  [
+   "MsgSeparator",
+   1
+  ],
+  [
+   "NormalFloat",
+   1
+  ],
+  [
+   "MsgArea",
+   1
+  ],
+  [
+   "FloatBorder",
+   1
+  ],
+  [
+   "WinBar",
+   1
+  ],
+  [
+   "WinBarNC",
+   1
+  ],
+  [
+   "Cursor",
+   1
+  ],
+  [
+   "FloatTitle",
+   1
+  ],
+  [
+   "FloatFooter",
+   1
+  ],
+  [
+   "StatusLineTerm",
+   1
+  ],
+  [
+   "StatusLineTermNC",
+   1
+  ],
+  [
+   "StderrMsg",
+   1
+  ],
+  [
+   "StdoutMsg",
+   1
+  ],
+  [
+   "OkMsg",
+   1
+  ],
+  [
+   "PreInsert",
+   1
+  ]
+ ],
+ [
+  "option_set",
+  [
+   "ext_cmdline",
+   false
+  ],
+  [
+   "ext_popupmenu",
+   false
+  ],
+  [
+   "ext_tabline",
+   false
+  ],
+  [
+   "ext_wildmenu",
+   false
+  ],
+  [
+   "ext_messages",
+   false
+  ]
+ ],
+ [
+  "grid_resize",
+  [
+   1,
+   40,
+   12
+  ]
+ ],
+ [
+  "win_viewport_margins",
+  [
+   2,
+   1000,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ [
+  "win_viewport_margins",
+  [
+   2,
+   1000,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ [
+  "grid_clear",
+  [
+   1
+  ]
+ ],
+ [
+  "msg_set_pos",
+  [
+   0,
+   11,
+   false,
+   " ",
+   0,
+   0
+  ]
+ ],
+ [
+  "update_menu",
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ [
+  "hl_group_set",
+  [
+   "SpecialKey",
+   16
+  ],
+  [
+   "EndOfBuffer",
+   18
+  ],
+  [
+   "TermCursor",
+   4
+  ],
+  [
+   "NonText",
+   18
+  ],
+  [
+   "Directory",
+   16
+  ],
+  [
+   "ErrorMsg",
+   25
+  ],
+  [
+   "IncSearch",
+   19
+  ],
+  [
+   "Search",
+   36
+  ],
+  [
+   "CurSearch",
+   19
+  ],
+  [
+   "MoreMsg",
+   16
+  ],
+  [
+   "ModeMsg",
+   15
+  ],
+  [
+   "LineNr",
+   18
+  ],
+  [
+   "LineNrAbove",
+   18
+  ],
+  [
+   "LineNrBelow",
+   18
+  ],
+  [
+   "CursorLineNr",
+   2
+  ],
+  [
+   "CursorLineSign",
+   18
+  ],
+  [
+   "CursorLineFold",
+   18
+  ],
+  [
+   "Question",
+   16
+  ],
+  [
+   "StatusLine",
+   41
+  ],
+  [
+   "StatusLineNC",
+   42
+  ],
+  [
+   "WinSeparator",
+   12
+  ],
+  [
+   "VertSplit",
+   12
+  ],
+  [
+   "Title",
+   43
+  ],
+  [
+   "Visual",
+   44
+  ],
+  [
+   "WarningMsg",
+   45
+  ],
+  [
+   "WildMenu",
+   3
+  ],
+  [
+   "Folded",
+   28
+  ],
+  [
+   "FoldColumn",
+   18
+  ],
+  [
+   "DiffAdd",
+   21
+  ],
+  [
+   "DiffChange",
+   22
+  ],
+  [
+   "DiffDelete",
+   23
+  ],
+  [
+   "DiffText",
+   24
+  ],
+  [
+   "DiffTextAdd",
+   24
+  ],
+  [
+   "SignColumn",
+   18
+  ],
+  [
+   "Conceal",
+   18
+  ],
+  [
+   "SpellBad",
+   37
+  ],
+  [
+   "SpellCap",
+   38
+  ],
+  [
+   "SpellRare",
+   40
+  ],
+  [
+   "SpellLocal",
+   39
+  ],
+  [
+   "Pmenu",
+   31
+  ],
+  [
+   "PmenuSel",
+   3
+  ],
+  [
+   "PmenuMatch",
+   2
+  ],
+  [
+   "PmenuMatchSel",
+   2
+  ],
+  [
+   "PmenuKind",
+   31
+  ],
+  [
+   "PmenuKindSel",
+   3
+  ],
+  [
+   "PmenuExtra",
+   31
+  ],
+  [
+   "PmenuExtraSel",
+   3
+  ],
+  [
+   "PmenuSbar",
+   31
+  ],
+  [
+   "PmenuThumb",
+   32
+  ],
+  [
+   "PmenuBorder",
+   31
+  ],
+  [
+   "TabLine",
+   42
+  ],
+  [
+   "TabLineSel",
+   5
+  ],
+  [
+   "TabLineFill",
+   42
+  ],
+  [
+   "CursorColumn",
+   20
+  ],
+  [
+   "CursorLine",
+   20
+  ],
+  [
+   "ColorColumn",
+   17
+  ],
+  [
+   "QuickFixLine",
+   16
+  ],
+  [
+   "Whitespace",
+   18
+  ],
+  [
+   "MsgSeparator",
+   41
+  ],
+  [
+   "NormalFloat",
+   30
+  ],
+  [
+   "FloatBorder",
+   30
+  ],
+  [
+   "WinBar",
+   46
+  ],
+  [
+   "WinBarNC",
+   47
+  ],
+  [
+   "Cursor",
+   11
+  ],
+  [
+   "FloatTitle",
+   43
+  ],
+  [
+   "FloatFooter",
+   43
+  ],
+  [
+   "StatusLineTerm",
+   41
+  ],
+  [
+   "StatusLineTermNC",
+   42
+  ],
+  [
+   "StderrMsg",
+   25
+  ],
+  [
+   "OkMsg",
+   15
+  ],
+  [
+   "PreInsert",
+   15
+  ]
+ ],
+ [
+  "default_colors_set",
+  [
+   14738154,
+   1316379,
+   16711680,
+   0,
+   0
+  ]
+ ],
+ [
+  "grid_line",
+  [
+   1,
+   11,
+   0,
+   [
+    [
+     " ",
+     0,
+     40
+    ]
+   ],
+   false
+  ]
+ ],
+ [
+  "grid_resize",
+  [
+   2,
+   40,
+   10
+  ]
+ ],
+ [
+  "grid_line",
+  [
+   2,
+   0,
+   0,
+   [
+    [
+     " ",
+     0,
+     40
+    ]
+   ],
+   false
+  ],
+  [
+   2,
+   1,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   2,
+   2,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   2,
+   3,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   2,
+   4,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   2,
+   5,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   2,
+   6,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   2,
+   7,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   2,
+   8,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   2,
+   9,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   1,
+   10,
+   0,
+   [
+    [
+     "[",
+     41
+    ],
+    [
+     "N"
+    ],
+    [
+     "o"
+    ],
+    [
+     " "
+    ],
+    [
+     "N"
+    ],
+    [
+     "a"
+    ],
+    [
+     "m"
+    ],
+    [
+     "e"
+    ],
+    [
+     "]"
+    ],
+    [
+     " ",
+     41,
+     13
+    ],
+    [
+     "0"
+    ],
+    [
+     ","
+    ],
+    [
+     "0"
+    ],
+    [
+     "-"
+    ],
+    [
+     "1"
+    ],
+    [
+     " ",
+     41,
+     10
+    ],
+    [
+     "A"
+    ],
+    [
+     "l",
+     41,
+     2
+    ]
+   ],
+   false
+  ]
+ ],
+ [
+  "msg_set_pos",
+  [
+   3,
+   11,
+   false,
+   " ",
+   200,
+   0
+  ]
+ ],
+ [
+  "grid_resize",
+  [
+   3,
+   40,
+   12
+  ]
+ ],
+ [
+  "grid_line",
+  [
+   3,
+   0,
+   0,
+   [
+    [
+     " ",
+     1,
+     40
+    ]
+   ],
+   false
+  ]
+ ],
+ [
+  "win_pos",
+  [
+   2,
+   1000,
+   0,
+   0,
+   40,
+   10
+  ]
+ ],
+ [
+  "win_viewport",
+  [
+   2,
+   1000,
+   0,
+   2,
+   0,
+   0,
+   1,
+   0
+  ]
+ ],
+ [
+  "msg_set_pos",
+  [
+   3,
+   11,
+   false,
+   " ",
+   200,
+   1
+  ]
+ ],
+ [
+  "grid_cursor_goto",
+  [
+   2,
+   0,
+   0
+  ]
+ ],
+ [
+  "mode_info_set",
+  [
+   true,
+   [
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 0,
+     "cursor_shape": "block",
+     "hl_id": 0,
+     "id_lm": 0,
+     "mouse_shape": 0,
+     "name": "normal",
+     "short_name": "n"
+    },
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 0,
+     "cursor_shape": "block",
+     "hl_id": 0,
+     "id_lm": 0,
+     "mouse_shape": 0,
+     "name": "visual",
+     "short_name": "v"
+    },
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 25,
+     "cursor_shape": "vertical",
+     "hl_id": 0,
+     "id_lm": 0,
+     "mouse_shape": 0,
+     "name": "insert",
+     "short_name": "i"
+    },
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 20,
+     "cursor_shape": "horizontal",
+     "hl_id": 0,
+     "id_lm": 0,
+     "mouse_shape": 0,
+     "name": "replace",
+     "short_name": "r"
+    },
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 0,
+     "cursor_shape": "block",
+     "hl_id": 0,
+     "id_lm": 0,
+     "mouse_shape": 0,
+     "name": "cmdline_normal",
+     "short_name": "c"
+    },
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 25,
+     "cursor_shape": "vertical",
+     "hl_id": 0,
+     "id_lm": 0,
+     "mouse_shape": 0,
+     "name": "cmdline_insert",
+     "short_name": "ci"
+    },
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 20,
+     "cursor_shape": "horizontal",
+     "hl_id": 0,
+     "id_lm": 0,
+     "mouse_shape": 0,
+     "name": "cmdline_replace",
+     "short_name": "cr"
+    },
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 20,
+     "cursor_shape": "horizontal",
+     "hl_id": 0,
+     "id_lm": 0,
+     "mouse_shape": 0,
+     "name": "operator",
+     "short_name": "o"
+    },
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 25,
+     "cursor_shape": "vertical",
+     "hl_id": 0,
+     "id_lm": 0,
+     "mouse_shape": 0,
+     "name": "visual_select",
+     "short_name": "ve"
+    },
+    {
+     "mouse_shape": 0,
+     "name": "cmdline_hover",
+     "short_name": "e"
+    },
+    {
+     "mouse_shape": 0,
+     "name": "statusline_hover",
+     "short_name": "s"
+    },
+    {
+     "mouse_shape": 0,
+     "name": "statusline_drag",
+     "short_name": "sd"
+    },
+    {
+     "mouse_shape": 0,
+     "name": "vsep_hover",
+     "short_name": "vs"
+    },
+    {
+     "mouse_shape": 0,
+     "name": "vsep_drag",
+     "short_name": "vd"
+    },
+    {
+     "mouse_shape": 0,
+     "name": "more",
+     "short_name": "m"
+    },
+    {
+     "mouse_shape": 0,
+     "name": "more_lastline",
+     "short_name": "ml"
+    },
+    {
+     "attr_id": 0,
+     "attr_id_lm": 0,
+     "blinkoff": 0,
+     "blinkon": 0,
+     "blinkwait": 0,
+     "cell_percentage": 0,
+     "cursor_shape": "block",
+     "hl_id": 0,
+     "id_lm": 0,
+     "name": "showmatch",
+     "short_name": "sm"
+    },
+    {
+     "attr_id": 4,
+     "attr_id_lm": 4,
+     "blinkoff": 500,
+     "blinkon": 500,
+     "blinkwait": 0,
+     "cell_percentage": 0,
+     "cursor_shape": "block",
+     "hl_id": 3,
+     "id_lm": 3,
+     "name": "terminal",
+     "short_name": "t"
+    }
+   ]
+  ]
+ ],
+ [
+  "mode_change",
+  [
+   "normal",
+   0
+  ]
+ ],
+ [
+  "mouse_on",
+  []
+ ],
+ [
+  "flush",
+  []
+ ],
+ [
+  "win_viewport_margins",
+  [
+   4,
+   1001,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ [
+  "grid_line",
+  [
+   2,
+   0,
+   0,
+   [
+    [
+     "m",
+     0
+    ],
+    [
+     "a"
+    ],
+    [
+     "i"
+    ],
+    [
+     "n"
+    ],
+    [
+     "-"
+    ],
+    [
+     "w"
+    ],
+    [
+     "i"
+    ],
+    [
+     "n"
+    ],
+    [
+     "d"
+    ],
+    [
+     "o"
+    ],
+    [
+     "w"
+    ],
+    [
+     "-"
+    ],
+    [
+     "t"
+    ],
+    [
+     "e"
+    ],
+    [
+     "x"
+    ],
+    [
+     "t"
+    ]
+   ],
+   false
+  ],
+  [
+   1,
+   10,
+   10,
+   [
+    [
+     "[",
+     41
+    ],
+    [
+     "+"
+    ],
+    [
+     "]"
+    ],
+    [
+     " ",
+     41,
+     9
+    ],
+    [
+     "1"
+    ],
+    [
+     ","
+    ],
+    [
+     "1"
+    ],
+    [
+     " ",
+     41,
+     2
+    ],
+    [
+     " ",
+     0,
+     0
+    ]
+   ],
+   false
+  ]
+ ],
+ [
+  "grid_resize",
+  [
+   4,
+   20,
+   4
+  ]
+ ],
+ [
+  "grid_line",
+  [
+   4,
+   0,
+   0,
+   [
+    [
+     "e",
+     0
+    ],
+    [
+     "x"
+    ],
+    [
+     "t"
+    ],
+    [
+     "e"
+    ],
+    [
+     "r"
+    ],
+    [
+     "n"
+    ],
+    [
+     "a"
+    ],
+    [
+     "l"
+    ],
+    [
+     "-"
+    ],
+    [
+     "t"
+    ],
+    [
+     "e"
+    ],
+    [
+     "x"
+    ],
+    [
+     "t"
+    ],
+    [
+     " ",
+     0,
+     7
+    ]
+   ],
+   false
+  ],
+  [
+   4,
+   1,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     19
+    ]
+   ],
+   false
+  ],
+  [
+   4,
+   2,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     19
+    ]
+   ],
+   false
+  ],
+  [
+   4,
+   3,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     19
+    ]
+   ],
+   false
+  ]
+ ],
+ [
+  "win_viewport",
+  [
+   2,
+   1000,
+   0,
+   2,
+   0,
+   0,
+   1,
+   0
+  ]
+ ],
+ [
+  "win_external_pos",
+  [
+   4,
+   1001
+  ]
+ ],
+ [
+  "win_viewport",
+  [
+   4,
+   1001,
+   0,
+   2,
+   0,
+   0,
+   1,
+   0
+  ]
+ ],
+ [
+  "flush",
+  []
+ ],
+ [
+  "MARK",
+  "hide"
+ ],
+ [
+  "win_viewport_margins",
+  [
+   5,
+   1002,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ [
+  "win_hide",
+  [
+   2
+  ]
+ ],
+ [
+  "win_external_pos",
+  [
+   4,
+   1001
+  ]
+ ],
+ [
+  "grid_line",
+  [
+   1,
+   0,
+   0,
+   [
+    [
+     " ",
+     42
+    ],
+    [
+     "+"
+    ],
+    [
+     " "
+    ],
+    [
+     "["
+    ],
+    [
+     "N"
+    ],
+    [
+     "o"
+    ],
+    [
+     " "
+    ],
+    [
+     "N"
+    ],
+    [
+     "a"
+    ],
+    [
+     "m"
+    ],
+    [
+     "e"
+    ],
+    [
+     "]"
+    ],
+    [
+     " "
+    ],
+    [
+     " ",
+     5
+    ],
+    [
+     "2",
+     43
+    ],
+    [
+     "+",
+     5
+    ],
+    [
+     " "
+    ],
+    [
+     "["
+    ],
+    [
+     "N"
+    ],
+    [
+     "o"
+    ],
+    [
+     " "
+    ],
+    [
+     "N"
+    ],
+    [
+     "a"
+    ],
+    [
+     "m"
+    ],
+    [
+     "e"
+    ],
+    [
+     "]"
+    ],
+    [
+     " "
+    ],
+    [
+     " ",
+     42,
+     12
+    ],
+    [
+     "X"
+    ]
+   ],
+   false
+  ]
+ ],
+ [
+  "grid_resize",
+  [
+   5,
+   40,
+   9
+  ]
+ ],
+ [
+  "grid_line",
+  [
+   5,
+   0,
+   0,
+   [
+    [
+     " ",
+     0,
+     40
+    ]
+   ],
+   false
+  ],
+  [
+   5,
+   1,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   5,
+   2,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   5,
+   3,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   5,
+   4,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   5,
+   5,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   5,
+   6,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   5,
+   7,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   5,
+   8,
+   0,
+   [
+    [
+     "~",
+     18
+    ],
+    [
+     " ",
+     18,
+     39
+    ]
+   ],
+   false
+  ],
+  [
+   1,
+   10,
+   10,
+   [
+    [
+     " ",
+     41,
+     12
+    ],
+    [
+     "0"
+    ],
+    [
+     ","
+    ],
+    [
+     "0"
+    ],
+    [
+     "-"
+    ],
+    [
+     "1"
+    ]
+   ],
+   false
+  ]
+ ],
+ [
+  "win_pos",
+  [
+   5,
+   1002,
+   1,
+   0,
+   40,
+   9
+  ]
+ ],
+ [
+  "win_viewport",
+  [
+   5,
+   1002,
+   0,
+   2,
+   0,
+   0,
+   1,
+   0
+  ]
+ ],
+ [
+  "grid_cursor_goto",
+  [
+   5,
+   0,
+   0
+  ]
+ ],
+ [
+  "flush",
+  []
+ ],
+ [
+  "MARK",
+  "show"
+ ],
+ [
+  "win_viewport_margins",
+  [
+   2,
+   1000,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   1001,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ [
+  "win_pos",
+  [
+   2,
+   1000,
+   1,
+   0,
+   40,
+   9
+  ]
+ ],
+ [
+  "win_external_pos",
+  [
+   4,
+   1001
+  ]
+ ],
+ [
+  "win_hide",
+  [
+   5
+  ]
+ ],
+ [
+  "grid_line",
+  [
+   1,
+   0,
+   0,
+   [
+    [
+     " ",
+     5
+    ],
+    [
+     "2",
+     43
+    ],
+    [
+     "+",
+     5
+    ],
+    [
+     " "
+    ],
+    [
+     "["
+    ],
+    [
+     "N"
+    ],
+    [
+     "o"
+    ],
+    [
+     " "
+    ],
+    [
+     "N"
+    ],
+    [
+     "a"
+    ],
+    [
+     "m"
+    ],
+    [
+     "e"
+    ],
+    [
+     "]"
+    ],
+    [
+     " "
+    ],
+    [
+     " ",
+     42
+    ],
+    [
+     "["
+    ],
+    [
+     "N"
+    ],
+    [
+     "o"
+    ],
+    [
+     " "
+    ],
+    [
+     "N"
+    ],
+    [
+     "a"
+    ],
+    [
+     "m"
+    ],
+    [
+     "e"
+    ],
+    [
+     "]"
+    ],
+    [
+     " ",
+     42,
+     3
+    ],
+    [
+     " ",
+     0,
+     0
+    ]
+   ],
+   false
+  ]
+ ],
+ [
+  "grid_resize",
+  [
+   2,
+   40,
+   9
+  ]
+ ],
+ [
+  "grid_line",
+  [
+   1,
+   10,
+   10,
+   [
+    [
+     "[",
+     41
+    ],
+    [
+     "+"
+    ],
+    [
+     "]"
+    ],
+    [
+     " ",
+     41,
+     9
+    ],
+    [
+     "1"
+    ],
+    [
+     ","
+    ],
+    [
+     "1"
+    ],
+    [
+     " ",
+     41,
+     2
+    ],
+    [
+     " ",
+     0,
+     0
+    ]
+   ],
+   false
+  ]
+ ],
+ [
+  "win_viewport",
+  [
+   2,
+   1000,
+   0,
+   2,
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   4,
+   1001,
+   0,
+   2,
+   0,
+   0,
+   1,
+   0
+  ]
+ ],
+ [
+  "grid_cursor_goto",
+  [
+   2,
+   0,
+   0
+  ]
+ ],
+ [
+  "flush",
+  []
+ ]
+]

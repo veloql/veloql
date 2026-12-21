@@ -1,0 +1,211 @@
+{
+  "method": "PTY 100x30, 200 tabs, 1 MiB response, 300 samples, median of 3, Intel Mac",
+  "metrics": [
+    {
+      "name": "launch to first frame",
+      "value": 112.038,
+      "unit": "ms",
+      "tolerance": 0.5,
+      "budget": 60,
+      "now": 110
+    },
+    {
+      "name": "typing echo p50",
+      "value": 19.492,
+      "unit": "ms",
+      "tolerance": 0.5,
+      "now": 21
+    },
+    {
+      "name": "typing echo p95",
+      "value": 25.324,
+      "unit": "ms",
+      "tolerance": 0.5,
+      "budget": 12,
+      "now": 29
+    },
+    {
+      "name": "wheel in Query p50",
+      "value": 15.824,
+      "unit": "ms",
+      "tolerance": 0.5,
+      "now": 19
+    },
+    {
+      "name": "wheel in Query p95",
+      "value": 21.239,
+      "unit": "ms",
+      "tolerance": 0.5,
+      "budget": 12,
+      "now": 22
+    },
+    {
+      "name": "wheel in Response p50",
+      "value": 14.061,
+      "unit": "ms",
+      "tolerance": 0.5,
+      "now": 15
+    },
+    {
+      "name": "wheel in Response p95",
+      "value": 20.147,
+      "unit": "ms",
+      "tolerance": 0.5,
+      "budget": 8,
+      "now": 22
+    },
+    {
+      "name": "300-event wheel burst, drain",
+      "value": 28.064,
+      "unit": "ms",
+      "tolerance": 0.5,
+      "budget": 100,
+      "now": 216,
+      "note": "time from the last input write of 300 wheel events to the screen showing their final state"
+    },
+    {
+      "name": "full host layout, no editor cells: time",
+      "value": 1.285501,
+      "unit": "ms",
+      "tolerance": 0.35,
+      "budget": 0.5,
+      "now": 3.1
+    },
+    {
+      "name": "full host layout, no editor cells: bytes",
+      "value": 564.704,
+      "unit": "KB",
+      "tolerance": 0.1,
+      "budget": 5,
+      "now": 1000
+    },
+    {
+      "name": "full host layout, no editor cells: allocs",
+      "value": 3871,
+      "unit": "allocs",
+      "tolerance": 0.1,
+      "now": 5022
+    },
+    {
+      "name": "mouse hit test, retained hits: time",
+      "value": 0.2581,
+      "unit": "us",
+      "tolerance": 0.35,
+      "slack": 0.2,
+      "budget": 5,
+      "now": 182,
+      "note": "one pointer message against the cached hit list; the review's Now was a recompute"
+    },
+    {
+      "name": "mouse hit test, retained hits: allocs",
+      "value": 0,
+      "unit": "allocs",
+      "tolerance": 0,
+      "slack": 0.5,
+      "budget": 0.5,
+      "note": "budget: no allocation"
+    },
+    {
+      "name": "mouse hit test, full recompute: time",
+      "value": 90.077,
+      "unit": "us",
+      "tolerance": 0.35,
+      "note": "rebuilding the hit list, as after any layout change"
+    },
+    {
+      "name": "mouse hit test, full recompute: allocs",
+      "value": 310,
+      "unit": "allocs",
+      "tolerance": 0.1
+    },
+    {
+      "name": "snapshot of one changed grid (70x38): time",
+      "value": 100.642,
+      "unit": "us",
+      "tolerance": 0.35,
+      "now": 143
+    },
+    {
+      "name": "snapshot of one changed grid (70x38): bytes",
+      "value": 314.425,
+      "unit": "KB",
+      "tolerance": 0.1,
+      "budget": 1,
+      "now": 314,
+      "note": "budget: no copy"
+    },
+    {
+      "name": "pane signature on a repeated message: allocs",
+      "value": 0,
+      "unit": "allocs",
+      "tolerance": 0,
+      "slack": 0.5,
+      "budget": 0.5,
+      "now": 41,
+      "note": "budget: removed"
+    },
+    {
+      "name": "jump first to last of 2,000 tabs",
+      "value": 0.011859,
+      "unit": "ms",
+      "tolerance": 0.35,
+      "slack": 0.005,
+      "budget": 1,
+      "now": 2500
+    },
+    {
+      "name": "binary, default",
+      "value": 15.271776,
+      "unit": "MB",
+      "tolerance": 0.1,
+      "now": 15.2,
+      "note": "without Neovim; budget about 25 MB including Neovim"
+    },
+    {
+      "name": "binary, stripped",
+      "value": 10.734992,
+      "unit": "MB",
+      "tolerance": 0.1,
+      "now": 10.7,
+      "note": "without Neovim; budget about 25 MB including Neovim"
+    },
+    {
+      "name": "runtime payload: Neovim",
+      "value": 32.689892,
+      "unit": "MB",
+      "tolerance": 0.1,
+      "now": 36
+    },
+    {
+      "name": "runtime payload: LSP",
+      "value": 111.796806,
+      "unit": "MB",
+      "tolerance": 0.1,
+      "now": 146
+    },
+    {
+      "name": "runtime payload: Biome",
+      "value": 61.27744,
+      "unit": "MB",
+      "tolerance": 0.1,
+      "now": 58,
+      "note": "budget: inside the binary"
+    },
+    {
+      "name": "disk use of a 1.3 MB response",
+      "value": 5.254116058349609,
+      "unit": "MiB",
+      "tolerance": 0.1,
+      "budget": 1.5,
+      "now": 7.6
+    },
+    {
+      "name": "make check, cold test cache",
+      "value": 10.04683305,
+      "unit": "s",
+      "tolerance": 0.3,
+      "budget": 10
+    }
+  ],
+  "recorded": "2026-11-02"
+}

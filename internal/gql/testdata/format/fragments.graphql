@@ -1,0 +1,3 @@
+fragment Info on Country { name ...More @include(if: true) }
+fragment More on Country{code}
+query Q @cached(ttl: 60) { countries { ...Info ... on Country { native } ... @skip(if: false) { awsRegion } } }

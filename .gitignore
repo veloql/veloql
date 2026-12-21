@@ -1,0 +1,11 @@
+.cache/
+bin/
+*.test
+coverage.out
+.DS_Store
+/cmd/veloql-perf/veloql-perf
+
+# Release builds embed these (scripts/nvim-bundle, make release).
+/internal/editor/bundled/
+/dist/
+__pycache__/

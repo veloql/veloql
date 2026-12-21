@@ -1,0 +1,48 @@
+name: Release
+
+# Pushing a tag such as v0.1.0 publishes a GitHub release with every archive
+# make release writes: one per platform, the embedded Neovim's source (the
+# LGPL source obligation, docs/spec.md §13) and the checksums.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: make check
+      - name: Build the archives and the Neovim source archive
+        run: make release
+      - name: Start the Linux release binary as a new user would
+        run: make check-release
+      - name: Require every release asset
+        run: |
+          cd dist
+          for f in veloql-darwin-amd64.tar.gz veloql-darwin-arm64.tar.gz \
+                   veloql-linux-amd64.tar.gz veloql-linux-arm64.tar.gz \
+                   neovim-*-source.tar.gz checksums.txt; do
+            ls $f >/dev/null || { echo "missing release asset: $f" >&2; exit 1; }
+          done
+          shasum -a 256 -c checksums.txt
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          prerelease=""
+          case "$TAG" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$TAG" --verify-tag --generate-notes $prerelease \
+            dist/*.tar.gz dist/checksums.txt
