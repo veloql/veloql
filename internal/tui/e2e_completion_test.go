@@ -146,7 +146,7 @@ func TestJourneyCompletionFollowsComposerSchema(t *testing.T) {
 	h.waitModel("Query focus", func(m *Model) bool {
 		return m.focusedEditorPane() == "query" && !m.neovimEditor.activation.pending
 	})
-	h.waitMode("Insert mode in Query", func(mode string) bool { return mode == "i" })
+	h.waitMode("Insert mode in Query", func(mode string) bool { return strings.HasPrefix(mode, "i") })
 	h.setQuery("query { | }")
 	h.typeText("us")
 	h.waitPopup("user")

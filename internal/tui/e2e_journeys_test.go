@@ -177,7 +177,11 @@ func (h *journeyHost) editQuery(text string) {
 	h.waitModel("Query focus", func(m *Model) bool {
 		return m.focusedEditorPane() == "query" && !m.neovimEditor.activation.pending
 	})
-	h.waitMode("Insert mode in Query", func(mode string) bool { return mode == "i" })
+	// A fast language service can open its popup on the empty buffer as Query
+	// takes focus, which reports "ic"; close it so a typed Enter breaks the line
+	// instead of accepting an item.
+	h.waitMode("Insert mode in Query", func(mode string) bool { return strings.HasPrefix(mode, "i") })
+	h.mustRaw(`if vim.fn.pumvisible()==1 then pcall(vim.fn.complete,vim.fn.col('.'),{}) end`, nil)
 	h.typeText(text)
 }
 
@@ -1136,7 +1140,7 @@ func TestJourney21VimSpaceAndCtrlWRouting(t *testing.T) {
 	}
 	// Insert mode keeps Space and Ctrl+W native.
 	h.send("i")
-	h.waitMode("Insert mode", func(mode string) bool { return mode == "i" })
+	h.waitMode("Insert mode", func(mode string) bool { return strings.HasPrefix(mode, "i") })
 	h.send("x y")
 	h.waitDocuments("a typed space", func(r map[string]string) bool { return strings.Contains(r["query"], "x y") })
 	h.send(ctrlW)
