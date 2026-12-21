@@ -245,7 +245,8 @@ func goNotices(w *strings.Builder) {
 	seen := map[string]module{}
 	for _, t := range releaseTargets {
 		goos, goarch, _ := strings.Cut(t, "/")
-		cmd := exec.Command("go", "list", "-tags", "veloql_release", "-deps", "-f", "{{with .Module}}{{.Path}}\t{{.Version}}\t{{.Dir}}{{end}}", "./cmd/veloql")
+		// -e: a checkout without the Neovim bundles (build outputs) still lists its modules.
+		cmd := exec.Command("go", "list", "-e", "-tags", "veloql_release", "-deps", "-f", "{{with .Module}}{{.Path}}\t{{.Version}}\t{{.Dir}}{{end}}", "./cmd/veloql")
 		cmd.Env = append(os.Environ(), "GOOS="+goos, "GOARCH="+goarch)
 		data, err := cmd.Output()
 		if err != nil {

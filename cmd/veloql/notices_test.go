@@ -16,7 +16,8 @@ import (
 func TestThirdPartyNoticesNameEveryLinkedModule(t *testing.T) {
 	for _, target := range []string{"darwin/amd64", "darwin/arm64", "linux/amd64", "linux/arm64"} {
 		goos, goarch, _ := strings.Cut(target, "/")
-		cmd := exec.Command("go", "list", "-tags", "veloql_release", "-deps", "-f", "{{with .Module}}{{.Path}} {{.Version}}{{end}}", ".")
+		// -e: a checkout without the Neovim bundles (build outputs) still lists its modules.
+		cmd := exec.Command("go", "list", "-e", "-tags", "veloql_release", "-deps", "-f", "{{with .Module}}{{.Path}} {{.Version}}{{end}}", ".")
 		cmd.Env = append(cmd.Environ(), "GOOS="+goos, "GOARCH="+goarch)
 		out, err := cmd.Output()
 		if err != nil {
